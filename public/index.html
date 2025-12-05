@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gala de Charité - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">GALA EN CHRIST</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="subscribe.html">Réserver</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="showcase">
+            <h1>Élégance, Noblesse & <span>Vie en Christ</span></h1>
+            <p>Rejoignez-nous pour une soirée inoubliable de célébration, de partage et de communion.</p>
+            <a href="subscribe.html" class="btn">Réserver ma Place</a>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Gala en Christ. Tous droits réservés. | <a href="#" id="admin-link">Admin</a></p>
+    </footer>
+
+    <!-- ========== MODALE DE CONNEXION ADMIN (cachée) ========== -->
+    <div id="admin-login-modal" class="admin-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Accès Administrateur</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Connexion</button>
+            </form>
+            <p id="login-error" style="color:tomato; margin-top:1rem; text-align:center;"></p>
+        </div>
+    </div>
+
+    <!-- ========== PANNEAU D'ADMINISTRATION (caché) ========== -->
+    <div id="admin-panel-modal" class="admin-modal">
+        <div class="modal-content large">
+            <span class="close-btn">&times;</span>
+            <h2>Panneau d'Administration</h2>
+            <nav class="admin-tabs">
+                <button class="tab-btn active" data-tab="validation">Validation des Paiements</button>
+                <button class="tab-btn" data-tab="scanner">Scanner les Tickets</button>
+            </nav>
+
+            <!-- Onglet 1: Validation -->
+            <div id="validation-tab" class="tab-content active">
+                <button id="refreshBtn" class="btn">Rafraîchir la liste</button>
+                <div id="unpaid-list"><p>Chargement...</p></div>
+            </div>
+
+            <!-- Onglet 2: Scanner -->
+            <div id="scanner-tab" class="tab-content">
+                <div id="scanner-controls">
+                    <button id="start-scan-btn" class="btn">Démarrer le Scanner</button>
+                    <button id="stop-scan-btn" class="btn" style="display:none; background-color: #dc3545;">Arrêter le Scanner</button>
+                </div>
+                <div id="scanner-view" style="width: 100%; max-width:500px; margin-top:1rem;"></div>
+                <p id="scanner-status">Le scanner est prêt.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay de résultat pour le scanner -->
+    <div id="result-overlay">
+        <h2 id="result-status"></h2>
+        <p id="result-name"></p>
+        <p id="result-message"></p>
+    </div>
+
+    <!-- Bibliothèques JS requises -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="admin_panel.js"></script>
+</body>
+</html>
